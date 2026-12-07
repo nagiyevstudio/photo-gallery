@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PhotoController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Api\DownloadController;
 use App\Http\Controllers\Api\PasswordController;
 use App\Http\Middleware\AdminAuth;
@@ -21,6 +22,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // --- Protected Admin Panel Routes ---
     Route::middleware(AdminAuth::class)->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password');
 
         // Projects CRUD
         Route::resource('projects', ProjectController::class);

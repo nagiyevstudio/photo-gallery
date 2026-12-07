@@ -31,6 +31,10 @@
                         <i data-lucide="images"></i>
                         <span>Projects</span>
                     </a>
+                    <a href="{{ route('admin.settings.edit') }}" class="nav-item {{ Route::is('admin.settings.*') ? 'active' : '' }}">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
                 </nav>
 
                 <!-- Right: Quick actions and Logout -->
@@ -58,6 +62,10 @@
                 <a href="{{ route('admin.projects.index') }}" class="mobile-nav-item {{ Route::is('admin.projects.*') ? 'active' : '' }}">
                     <i data-lucide="images"></i>
                     <span>Projects</span>
+                </a>
+                <a href="{{ route('admin.settings.edit') }}" class="mobile-nav-item {{ Route::is('admin.settings.*') ? 'active' : '' }}">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
                 </a>
             </div>
         </header>
